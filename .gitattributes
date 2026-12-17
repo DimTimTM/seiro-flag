@@ -1,0 +1,4 @@
+*.hex -text
+*.sha256 -text
+*.png binary
+*.gif binary

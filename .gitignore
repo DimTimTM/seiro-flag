@@ -1,0 +1,13 @@
+# local machine paths / build output
+build/
+build_env/arduino-cli.yaml
+build_env/sketchbook/libraries/
+release/*.elf
+release/production_log.csv
+release/backups/
+tools/bin/
+__pycache__/
+*.pyc
+
+# private: original SimHub settings, firmware dumps, third-party vendor profiles
+backup/

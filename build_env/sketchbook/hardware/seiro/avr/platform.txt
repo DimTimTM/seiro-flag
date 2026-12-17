@@ -1,0 +1,4 @@
+# SEIRO AVR boards. Build recipes and tools come from the referenced arduino:avr platform
+# (boards.txt uses build.core=arduino:arduino), so nothing else is needed here.
+name=SEIRO AVR Boards
+version=1.0.0

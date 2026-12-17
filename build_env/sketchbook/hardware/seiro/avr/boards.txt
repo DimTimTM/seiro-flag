@@ -1,0 +1,41 @@
+# SEIRO FLAG board definition (ATmega32U4 16 MHz 5 V, Pro Micro form factor, Caterina bootloader).
+# Uses the official arduino:avr core; only USB identity and the LED variant are changed.
+#
+# USB identity -- ONE PLACE TO CHANGE BEFORE SERIAL PRODUCTION:
+#   0x1209:0x0001 is the pid.codes *test* PID (allowed for prototypes only).
+#   Replace with your own registered PID (pid.codes, MCS, Microchip ...) before selling.
+#   The "SHd," prefix is REQUIRED by SimHub for automatic detection (SimHub Standard Serial devices).
+
+flag.name=SEIRO FLAG
+
+flag.vid.0=0x1209
+flag.pid.0=0x0001
+
+flag.upload.tool=avrdude
+flag.upload.tool.default=avrdude
+flag.upload.protocol=avr109
+flag.upload.maximum_size=28672
+flag.upload.maximum_data_size=2560
+flag.upload.speed=57600
+flag.upload.disable_flushing=true
+flag.upload.use_1200bps_touch=true
+flag.upload.wait_for_upload_port=true
+
+flag.bootloader.tool=avrdude
+flag.bootloader.low_fuses=0xff
+flag.bootloader.high_fuses=0xd8
+flag.bootloader.extended_fuses=0xcb
+flag.bootloader.file=caterina/Caterina-Leonardo.hex
+flag.bootloader.unlock_bits=0x3F
+flag.bootloader.lock_bits=0x2F
+
+flag.build.mcu=atmega32u4
+flag.build.f_cpu=16000000L
+flag.build.vid=0x1209
+flag.build.pid=0x0001
+flag.build.usb_product="SHd,SEIRO FLAG"
+flag.build.usb_manufacturer="SEIRO"
+flag.build.board=SEIRO_FLAG
+flag.build.core=arduino:arduino
+flag.build.variant=flag
+flag.build.extra_flags={build.usb_flags}
