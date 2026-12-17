@@ -11,6 +11,14 @@
 * 🧪 [Сценарий тестирования](docs/Сценарий_тестирования.md) · 🏭 [Производство](docs/Производство.md)
 * 🕹 [Какие игры что передают](docs/Телеметрия_по_играм.md) · ⚖ [Лицензии и коммерция](docs/Лицензии_и_коммерция.md)
 
+## English summary
+
+SEIRO FLAG is an open-source sim-racing flag display: an ATmega32U4 (Pro Micro) driving a WS2812B 8×8 matrix
+behind smoked glass. The firmware is an independent, non-blocking implementation of SimHub's "Standard Serial"
+device protocol (auto-detected by SimHub), with a per-frame current limiter for USB power, link-loss handling,
+EEPROM-stored orientation and a branded power-on animation. Firmware and tools: MIT. Hardware
+(wiring, BOM): CERN-OHL-P-2.0 — see [hardware/](hardware/README.md).
+
 ## Прошивка 1.0.0
 
 | | |
@@ -29,6 +37,7 @@
 
 ```
 firmware/SEIRO_FLAG/      прошивка (Arduino)
+hardware/                 схема подключения, перечень компонентов (CERN-OHL-P-2.0)
 build_env/                закреплённая платформа сборки: USB-идентификаторы, variant без RX/TX LED
 tools/                    build.ps1, flash_seiro_flag.ps1 (серийная прошивка), seiro_tool.py (тест, калибровка),
                           setup_build_env.ps1, Set-DeviceManagerName.ps1
@@ -48,6 +57,7 @@ powershell -ExecutionPolicy Bypass -File tools\flash_seiro_flag.ps1  # SimHub д
 
 ## Лицензия
 
-Прошивка, инструменты и документация — [MIT](LICENSE), © 2026 SEIRO. Сторонние компоненты —
+Прошивка, инструменты и документация — [MIT](LICENSE), © 2026 SEIRO. Аппаратная часть (схема, перечень
+компонентов) — [CERN-OHL-P-2.0](hardware/LICENSE), см. [hardware/](hardware/README.md). Сторонние компоненты —
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). SimHub — продукт другого правообладателя. SEIRO FLAG —
 независимое совместимое устройство, оно не связано с SimHub и не одобрено им.
