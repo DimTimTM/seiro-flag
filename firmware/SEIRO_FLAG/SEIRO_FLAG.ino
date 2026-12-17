@@ -6,7 +6,7 @@
 // Host     : SimHub (Devices > Add device), "Standard Serial" protocol SIMHUB_1.4.
 //
 // States
-//   INTRO   welcome animation after power-up (~1.3 s, skipped as soon as SimHub sends a frame)
+//   INTRO   brand animation after power-up (~3.4 s, always completes; SimHub frames are queued)
 //   IDLE    matrix dark, waiting for SimHub
 //   LIVE    showing SimHub frames (smooth fade-in on (re)connection)
 //   FADEOUT link lost (timeout, port closed by the PC, USB suspend) -> smooth fade to dark
@@ -34,6 +34,7 @@ static uint32_t lastHostMs = 0;          // last complete command from the host
 static uint32_t lastRenderMs = 0;
 static bool     frameDirty = false;
 static bool     hostSeen = false;
+static bool     liveFramePending = false; // SimHub frame received while the intro was playing
 static CRGB     liveFrame[MATRIX_LEDS];
 static uint8_t  fadeFrom = 0;            // level at the start of a fade
 static uint8_t  level = 0;               // current output level 0..255
@@ -84,6 +85,8 @@ void onMatrixFrame(const CRGB* frame) {
   if (state != ST_LIVE) dtrDropped = false;   // a DTR edge from before (re)connection is stale
   switch (state) {
     case ST_INTRO:
+      liveFramePending = true;   // let the brand animation finish, then fade into SimHub's content
+      break;
     case ST_IDLE:
       fadeFrom = 0;
       setState(ST_LIVE);
@@ -215,7 +218,15 @@ void loop() {
         lastRenderMs = now;
         if (!introRender((uint16_t)min(now - stateSinceMs, 60000UL))) {
           displayOff();
-          setState(ST_IDLE);
+          level = 0;
+          if (liveFramePending) {        // SimHub connected during the intro
+            liveFramePending = false;
+            fadeFrom = 0;
+            frameDirty = true;
+            setState(ST_LIVE);           // hostLost() still applies if the link is already gone
+          } else {
+            setState(ST_IDLE);
+          }
         }
       }
       break;

@@ -74,4 +74,4 @@
 #define UPLOAD_WINDOW_MS        15000UL
 
 // ---- intro animation "S-Trace" (timeline in intro.h, preview: design/intro_model.py) ~3.45 s;
-//      it is cut short as soon as SimHub sends the first frame.
+//      it always plays to the end; SimHub frames received meanwhile are shown right after it.

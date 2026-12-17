@@ -315,6 +315,19 @@ def c_selftest(args):
     time.sleep(0.1)
     check("auto-recovery on new data", dev.kv("info")["state"] == "live")
 
+    # the brand intro must play to the end even if SimHub sends data meanwhile
+    dev.vendor("test intro")
+    time.sleep(0.5)
+    dev.matrix(solid(0, 0, 60))
+    time.sleep(0.3)
+    st_during = dev.kv("info")["state"]
+    time.sleep(3.2)
+    dev.matrix(solid(0, 0, 60))
+    time.sleep(0.1)
+    st_after = dev.kv("info")["state"]
+    check("intro not cut by SimHub data, then live", st_during == "intro" and st_after == "live",
+          f"during={st_during} after={st_after}")
+
     # link supervision: port closed by the PC
     dev.close()
     time.sleep(1.0)

@@ -11,7 +11,8 @@
 //
 // Reference model, preview GIF and the tables below: design/intro_model.py (same integer math).
 // Drawn in logical coordinates (follows the orientation settings) and rendered through
-// displayShow(), so the current limiter applies to every frame. A SimHub frame ends it at once.
+// displayShow(), so the current limiter applies to every frame. It always plays to the end;
+// SimHub frames that arrive meanwhile are kept and faded in right after it.
 #pragma once
 #include <FastLED.h>
 #include "config.h"
